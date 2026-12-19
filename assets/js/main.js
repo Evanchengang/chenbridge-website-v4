@@ -3,6 +3,28 @@
   const root = document.documentElement;
   root.classList.add('js-enabled');
 
+  const escapeHtml = (value) =>
+    String(value || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
+  const getCanonicalUrl = (relativeOrAbs) => {
+    try {
+      return new URL(relativeOrAbs || window.location.href, window.location.href).href;
+    } catch (e) {
+      return window.location.href;
+    }
+  };
+
+  const LINKEDIN_SVG =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 10.5v6"/><path d="M8 7.5v.01"/><path d="M12 16.5v-6"/><path d="M12 12.5a2.5 2.5 0 0 1 4.5 1.5v2.5"/></svg>';
+
+  const FALLBACK_SVG =
+    '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="10" width="32" height="28" rx="1"/><path d="M8 20h32"/><path d="M18 10v28"/><circle cx="30" cy="29" r="4"/></svg>';
+
   const initMenu = () => {
     const btn = document.querySelector('.menu');
     const nav = document.querySelector('.navlinks');
@@ -79,116 +101,235 @@
     targets.forEach((el) => observer.observe(el));
   };
 
-  const initInsights = () => {
-    const list = document.querySelector('.insight-list[data-initial]');
-    if (!list) return;
+  const buildCardMarkup = (item, pathPrefix = '') => {
+    const href = item.url ? `${pathPrefix}${item.url}` : '#';
+    const fullShareUrl = getCanonicalUrl(href);
+    const hasImage = Boolean(item.image && String(item.image).trim());
+    const mediaHtml = hasImage
+      ? `<img src="${escapeHtml(pathPrefix + item.image)}" alt="${escapeHtml(item.imageAlt || item.title)}" loading="lazy" decoding="async"/>`
+      : `<div class="journal-card-fallback" aria-hidden="true">${FALLBACK_SVG}</div>`;
 
-    const featured = document.querySelector('.insight-feature');
-    const gridCards = Array.from(list.querySelectorAll('.insight-card'));
-    const allCards = featured ? [featured, ...gridCards] : gridCards;
-    const toolbar = document.querySelector('.insights-toolbar');
+    return `
+      <article class="journal-card" data-category="${escapeHtml(item.category)}">
+        <a class="journal-card-media" href="${escapeHtml(href)}">
+          ${mediaHtml}
+        </a>
+        <div class="journal-card-body">
+          <div class="journal-tag-row">
+            <span class="journal-tag">${escapeHtml(item.category)}</span>
+          </div>
+          <p class="journal-card-meta">
+            <span>${escapeHtml(item.date)}</span>
+            <span aria-hidden="true">·</span>
+            <span>${escapeHtml(item.readTime)}</span>
+          </p>
+          <h3 class="journal-card-title">
+            <a href="${escapeHtml(href)}">${escapeHtml(item.title)}</a>
+          </h3>
+          <p class="journal-card-excerpt">${escapeHtml(item.excerpt)}</p>
+          <div class="journal-card-footer">
+            <a class="journal-read-link" href="${escapeHtml(href)}">Read Article <span aria-hidden="true">→</span></a>
+            <button class="journal-share-icon-btn" type="button" data-share-linkedin data-share-url="${escapeHtml(fullShareUrl)}" aria-label="Share on LinkedIn" title="Share on LinkedIn">${LINKEDIN_SVG}</button>
+          </div>
+        </div>
+      </article>
+    `;
+  };
+
+  const buildFeaturedMarkup = (item, pathPrefix = '') => {
+    const href = item.url ? `${pathPrefix}${item.url}` : '#';
+    const fullShareUrl = getCanonicalUrl(href);
+    const hasImage = Boolean(item.image && String(item.image).trim());
+    const mediaHtml = hasImage
+      ? `<img src="${escapeHtml(pathPrefix + item.image)}" alt="${escapeHtml(item.imageAlt || item.title)}" decoding="async"/>`
+      : `<div class="journal-card-fallback" aria-hidden="true">${FALLBACK_SVG}</div>`;
+    const issueHtml = item.issue
+      ? `<span class="journal-issue">${escapeHtml(item.issue)}</span>`
+      : '';
+
+    return `
+      <article class="journal-feature" data-category="${escapeHtml(item.category)}">
+        <a class="journal-feature-media" href="${escapeHtml(href)}">
+          ${mediaHtml}
+        </a>
+        <div class="journal-feature-body">
+          <div class="journal-tag-row">
+            <span class="journal-tag">${escapeHtml(item.category)}</span>
+            ${issueHtml}
+          </div>
+          <p class="journal-feature-meta">
+            <span>${escapeHtml(item.date)}</span>
+            <span aria-hidden="true">·</span>
+            <span>${escapeHtml(item.readTime)}</span>
+          </p>
+          <h2 class="journal-feature-title">
+            <a href="${escapeHtml(href)}">${escapeHtml(item.title)}</a>
+          </h2>
+          <p class="journal-feature-excerpt">${escapeHtml(item.excerpt)}</p>
+          <div class="journal-feature-actions">
+            <a class="journal-read-link" href="${escapeHtml(href)}">Read Article <span aria-hidden="true">→</span></a>
+            <button class="journal-share-icon-btn" type="button" data-share-linkedin data-share-url="${escapeHtml(fullShareUrl)}" aria-label="Share on LinkedIn" title="Share on LinkedIn">
+              ${LINKEDIN_SVG}
+              <span>Share</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  };
+
+  const buildRowMarkup = (item, index, pathPrefix = '') => {
+    const href = item.url ? `${pathPrefix}${item.url}` : '#';
+    const fullShareUrl = getCanonicalUrl(href);
+    const num = String(index + 1).padStart(2, '0');
+    const featuredClass = item.featured ? ' is-featured' : '';
+    const featuredBadge = item.featured
+      ? '<span class="journal-row-badge">Featured</span>'
+      : '';
+    const hasImage = Boolean(item.image && String(item.image).trim());
+    const thumbHtml = hasImage
+      ? `<a class="journal-row-thumb" href="${escapeHtml(href)}"><img src="${escapeHtml(pathPrefix + item.image)}" alt="${escapeHtml(item.imageAlt || item.title)}" width="1200" height="630" loading="lazy" decoding="async"/></a>`
+      : '';
+
+    return `
+      <article class="journal-row${featuredClass}" data-category="${escapeHtml(item.category)}">
+        <div class="journal-row-meta">
+          <div class="journal-row-index-line">
+            <span class="journal-row-num">${num}</span>
+            ${featuredBadge}
+          </div>
+          <span class="journal-row-cat">${escapeHtml(item.category)}</span>
+          <span class="journal-row-date">${escapeHtml(item.date)} · ${escapeHtml(item.readTime)}</span>
+        </div>
+        <div class="journal-row-main">
+          <h2 class="journal-row-title">
+            <a href="${escapeHtml(href)}">${escapeHtml(item.title)}</a>
+          </h2>
+          <p class="journal-row-excerpt">${escapeHtml(item.excerpt)}</p>
+        </div>
+        <div class="journal-row-side">
+          ${thumbHtml}
+          <div class="journal-row-actions">
+            <a class="journal-read-link" href="${escapeHtml(href)}">Read <span aria-hidden="true">→</span></a>
+            <button class="journal-share-icon-btn" type="button" data-share-linkedin data-share-url="${escapeHtml(fullShareUrl)}" aria-label="Share on LinkedIn" title="Share on LinkedIn">${LINKEDIN_SVG}</button>
+          </div>
+        </div>
+      </article>
+    `;
+  };
+
+  const initJournalHub = () => {
+    const listEl = document.getElementById('insights-list');
+    if (!listEl) return;
+
+    const items = Array.isArray(window.CB_INSIGHTS) ? window.CB_INSIGHTS : [];
     const filtersEl = document.getElementById('insights-filters');
     const countTopEl = document.getElementById('insights-count-top');
-    const controls = document.querySelector('.insights-controls');
     const countEl = document.getElementById('insights-count');
+    const controlsEl = document.getElementById('insights-controls');
     const loadBtn = document.getElementById('insights-load-more');
-    if (!gridCards.length || !controls || !countEl || !loadBtn) return;
 
-    const initial = parseInt(list.getAttribute('data-initial') || '6', 10);
-    const step = parseInt(list.getAttribute('data-step') || '6', 10);
+    if (!items.length) {
+      if (countTopEl) countTopEl.textContent = '0 articles';
+      if (countEl) countEl.textContent = 'No articles published yet.';
+      if (loadBtn) loadBtn.hidden = true;
+      return;
+    }
+
+    const initial = parseInt(listEl.getAttribute('data-initial') || '10', 10);
+    const step = parseInt(listEl.getAttribute('data-step') || '10', 10);
 
     let activeCategory = 'All';
-    let visibleGridLimit = initial;
+    let visibleLimit = initial;
     let hasMore = true;
 
+    listEl.innerHTML = items.map((item, idx) => buildRowMarkup(item, idx, '')).join('');
+    const rows = Array.from(listEl.querySelectorAll('.journal-row'));
+
     const categories = [];
-    allCards.forEach((card) => {
-      const cat = (card.getAttribute('data-category') || '').trim();
+    items.forEach((item) => {
+      const cat = String(item.category || '').trim();
       if (cat && !categories.includes(cat)) categories.push(cat);
     });
 
-    const getMatching = () => {
-      const featMatch =
-        featured &&
-        (activeCategory === 'All' ||
-          (featured.getAttribute('data-category') || '').trim() === activeCategory);
-      const matchingGrid = gridCards.filter(
-        (c) =>
-          activeCategory === 'All' ||
-          (c.getAttribute('data-category') || '').trim() === activeCategory
-      );
-      return { featMatch, matchingGrid };
-    };
-
     const render = (animateFromIndex = null) => {
-      const { featMatch, matchingGrid } = getMatching();
+      const matching = rows.filter(
+        (row) =>
+          activeCategory === 'All' ||
+          (row.getAttribute('data-category') || '').trim() === activeCategory
+      );
 
-      if (featured) {
-        featured.classList.toggle('is-hidden', !featMatch);
-      }
-
-      gridCards.forEach((c) => {
-        c.classList.add('is-hidden');
-        c.classList.remove('is-entering');
+      rows.forEach((row) => {
+        row.classList.add('is-hidden');
+        row.classList.remove('is-entering');
       });
 
-      const shownGridCount = Math.min(visibleGridLimit, matchingGrid.length);
-      for (let i = 0; i < shownGridCount; i += 1) {
-        const card = matchingGrid[i];
-        card.classList.remove('is-hidden');
+      const limit = activeCategory === 'All' ? visibleLimit : matching.length;
+      const shownCount = Math.min(limit, matching.length);
+      for (let i = 0; i < shownCount; i += 1) {
+        const row = matching[i];
+        row.classList.remove('is-hidden');
         if (animateFromIndex !== null && i >= animateFromIndex) {
-          card.classList.add('is-entering');
+          row.classList.add('is-entering');
         }
       }
 
-      const totalMatching = (featMatch ? 1 : 0) + matchingGrid.length;
-      const totalShown = (featMatch ? 1 : 0) + shownGridCount;
-      const countText = `Showing ${totalShown} of ${totalMatching} insights`;
-      countEl.textContent = countText;
-      if (countTopEl) countTopEl.textContent = countText;
+      const label = matching.length === 1 ? 'article' : 'articles';
+      if (countTopEl) {
+        countTopEl.textContent = `${matching.length} ${label}`;
+      }
+      if (countEl) {
+        countEl.textContent = `Showing ${shownCount} of ${matching.length} ${label}`;
+      }
 
-      hasMore = shownGridCount < matchingGrid.length;
-      loadBtn.hidden = !hasMore;
+      hasMore = activeCategory === 'All' && shownCount < matching.length;
+      if (loadBtn) {
+        loadBtn.hidden = !hasMore;
+      }
     };
 
     const loadNextBatch = () => {
       if (!hasMore) return;
-      const prev = visibleGridLimit;
-      visibleGridLimit += step;
+      const prev = visibleLimit;
+      visibleLimit += step;
       render(prev);
     };
 
-    if (toolbar && filtersEl && categories.length > 1) {
+    if (filtersEl && categories.length > 0) {
       const tabs = ['All', ...categories];
+      filtersEl.innerHTML = '';
       tabs.forEach((cat) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'insight-filter-tab' + (cat === 'All' ? ' is-active' : '');
+        btn.className = 'journal-pill' + (cat === 'All' ? ' is-active' : '');
         btn.setAttribute('role', 'tab');
         btn.setAttribute('aria-selected', String(cat === 'All'));
         btn.textContent = cat;
         btn.addEventListener('click', () => {
           activeCategory = cat;
-          visibleGridLimit = initial;
-          filtersEl.querySelectorAll('.insight-filter-tab').forEach((t) => {
-            const isActive = t === btn;
-            t.classList.toggle('is-active', isActive);
-            t.setAttribute('aria-selected', String(isActive));
+          visibleLimit = initial;
+          filtersEl.querySelectorAll('.journal-pill').forEach((pill) => {
+            const isActive = pill === btn;
+            pill.classList.toggle('is-active', isActive);
+            pill.setAttribute('aria-selected', String(isActive));
           });
           render(0);
         });
         filtersEl.appendChild(btn);
       });
-      toolbar.hidden = false;
     }
 
-    controls.hidden = false;
+    if (controlsEl) {
+      controlsEl.hidden = false;
+    }
+
     render();
 
-    loadBtn.addEventListener('click', loadNextBatch);
+    if (loadBtn) {
+      loadBtn.addEventListener('click', loadNextBatch);
+    }
 
-    // Infinite scroll via IntersectionObserver alongside the More… button
-    if ('IntersectionObserver' in window) {
+    if (controlsEl && 'IntersectionObserver' in window) {
       const sentinelObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -199,8 +340,91 @@
         },
         { rootMargin: '200px 0px' }
       );
-      sentinelObserver.observe(controls);
+      sentinelObserver.observe(controlsEl);
     }
+  };
+
+  const initRelatedInsights = () => {
+    const grid = document.getElementById('related-insights-grid');
+    if (!grid) return;
+
+    const items = Array.isArray(window.CB_INSIGHTS) ? window.CB_INSIGHTS : [];
+    if (!items.length) return;
+
+    const limit = parseInt(grid.getAttribute('data-related-limit') || '3', 10);
+    const currentPath = window.location.pathname;
+    const isInSubdir = currentPath.includes('/insights/');
+    const pathPrefix = isInSubdir ? '../' : '';
+
+    const filtered = items.filter((item) => {
+      if (!item.url) return false;
+      const normalized = item.url.replace(/^\/+/, '');
+      return !currentPath.endsWith(normalized);
+    });
+
+    const pool = filtered.length >= limit ? filtered : items;
+    const selected = pool.slice(0, limit);
+    grid.innerHTML = selected.map((item) => buildCardMarkup(item, pathPrefix)).join('');
+  };
+
+  const copyTextToClipboard = (text) => {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+    }
+    return fallbackCopy(text);
+  };
+
+  const fallbackCopy = (text) =>
+    new Promise((resolve, reject) => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) resolve();
+        else reject(new Error('Copy command failed'));
+      } catch (err) {
+        document.body.removeChild(ta);
+        reject(err);
+      }
+    });
+
+  const initShareControls = () => {
+    document.addEventListener('click', (e) => {
+      const liBtn = e.target.closest('[data-share-linkedin]');
+      if (liBtn) {
+        const url = liBtn.getAttribute('data-share-url') || window.location.href;
+        const shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+        window.open(shareUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      const copyBtn = e.target.closest('[data-copy-link]');
+      if (copyBtn) {
+        const url = copyBtn.getAttribute('data-copy-url') || window.location.href;
+        const labelSpan = copyBtn.querySelector('span');
+        const originalText = labelSpan ? labelSpan.textContent : '';
+        const originalTitle = copyBtn.getAttribute('title') || '';
+
+        copyTextToClipboard(url).then(() => {
+          copyBtn.classList.add('is-copied');
+          if (labelSpan) labelSpan.textContent = 'Copied!';
+          if (originalTitle) copyBtn.setAttribute('title', 'Copied!');
+
+          window.setTimeout(() => {
+            copyBtn.classList.remove('is-copied');
+            if (labelSpan) labelSpan.textContent = originalText;
+            if (originalTitle) copyBtn.setAttribute('title', originalTitle);
+          }, 2000);
+        });
+      }
+    });
   };
 
   const initWelcome = () => {
@@ -318,7 +542,9 @@
   const initAll = () => {
     initMenu();
     initReveal();
-    initInsights();
+    initJournalHub();
+    initRelatedInsights();
+    initShareControls();
     initWelcome();
   };
 

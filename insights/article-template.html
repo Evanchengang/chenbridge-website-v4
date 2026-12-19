@@ -4,22 +4,50 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="theme-color" content="#252820"/>
-  <!-- REPLACE: change noindex to index, follow when publishing a real article -->
+  <!-- REPLACE: Change to "index, follow" when publishing a live article -->
   <meta name="robots" content="noindex, follow"/>
-  <!-- REPLACE: Article title and description -->
+  <!-- REPLACE: Page title and meta description -->
   <title>[Article Title Placeholder] | ChenBridge Insights</title>
   <meta name="description" content="[Short 1–2 line summary placeholder — replace with real article excerpt.]"/>
+  <!-- REPLACE: Canonical URL matching the published filename -->
+  <link rel="canonical" href="https://www.chenbridge.com/insights/article-template.html"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="../assets/css/styles.css"/>
   <link rel="icon" type="image/png" sizes="512x512" href="../assets/favicon.png"/>
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png"/>
+
+  <!-- LinkedIn & Open Graph Meta Tags (Absolute HTTPS URLs) -->
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="ChenBridge"/>
+  <!-- REPLACE: og:title, og:description, og:url -->
+  <meta property="og:title" content="[Article Title Placeholder] | ChenBridge Insights"/>
+  <meta property="og:description" content="[Short 1–2 line summary placeholder — replace with real article excerpt.]"/>
+  <meta property="og:url" content="https://www.chenbridge.com/insights/article-template.html"/>
+  <!-- REPLACE: 1200x630 JPG/PNG under 500 KB -->
+  <meta property="og:image" content="https://www.chenbridge.com/assets/images/insights/og-default-1200x630.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="ChenBridge Insights — Packaging Field Notes &amp; Analysis"/>
+  <!-- REPLACE: Publication date (YYYY-MM-DD) -->
+  <meta property="article:published_time" content="2026-12-19"/>
+  <meta property="article:author" content="ChenBridge"/>
+
+  <!-- Twitter / X Preview Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image"/>
+  <!-- REPLACE: twitter:title, twitter:description, twitter:image -->
+  <meta name="twitter:title" content="[Article Title Placeholder] | ChenBridge Insights"/>
+  <meta name="twitter:description" content="[Short 1–2 line summary placeholder — replace with real article excerpt.]"/>
+  <meta name="twitter:image" content="https://www.chenbridge.com/assets/images/insights/og-default-1200x630.jpg"/>
+
+  <!-- REPLACE: JSON-LD Article & BreadcrumbList fields -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"[Article Title Placeholder]","description":"[Short 1–2 line summary placeholder — replace with real article excerpt.]","url":"https://www.chenbridge.com/insights/article-template.html","mainEntityOfPage":"https://www.chenbridge.com/insights/article-template.html","datePublished":"2026-12-19","image":"https://www.chenbridge.com/assets/images/insights/og-default-1200x630.jpg","author":{"@type":"Organization","name":"ChenBridge"},"publisher":{"@type":"Organization","name":"ChenBridge","logo":{"@type":"ImageObject","url":"https://www.chenbridge.com/assets/logo.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.chenbridge.com/"},{"@type":"ListItem","position":2,"name":"Insights","item":"https://www.chenbridge.com/insights.html"},{"@type":"ListItem","position":3,"name":"[Article Title Placeholder]","item":"https://www.chenbridge.com/insights/article-template.html"}]}]}</script>
 </head>
-<body class="sub-page">
+<body class="sub-page article-page">
   <header class="header">
     <div class="wrap nav">
-      <a class="brand" href="../index.html" aria-label="ChenBridge home"><img class="brand-logo" src="../assets/logo.png" alt="ChenBridge" width="778" height="210"/></a>
+      <a class="brand" href="../index.html" aria-label="ChenBridge home"><img class="brand-logo" src="../assets/logo.png" alt="ChenBridge" width="778" height="210" decoding="async"/></a>
       <button aria-expanded="false" aria-label="Open navigation" class="menu">☰</button>
       <nav class="navlinks" aria-label="Main navigation">
         <a href="../services.html">Services</a>
@@ -33,7 +61,7 @@
   </header>
 
   <main>
-    <!-- REPLACE: Breadcrumb & Article Hero -->
+    <!-- REPLACE: Breadcrumb, Category, Headline, Lead & Metadata -->
     <section class="pagehero article-hero">
       <div class="wrap narrow">
         <nav class="article-breadcrumb" aria-label="Breadcrumb">
@@ -46,123 +74,188 @@
         <p class="eyebrow">[Category]</p>
         <h1>[Article Title Placeholder]</h1>
         <p class="intro">[Short introduction placeholder — replace with a concise 1–2 sentence lead framing what buyers will learn.]</p>
-        <p class="article-meta">
-          <span>[Author Name]</span>
-          <span aria-hidden="true">·</span>
-          <time>[YYYY-MM-DD]</time>
-          <span aria-hidden="true">·</span>
-          <span>[X min read]</span>
-        </p>
+        <div class="article-hero-meta-row">
+          <p class="article-meta">
+            <span>[Author Name]</span>
+            <span aria-hidden="true">·</span>
+            <time datetime="2026-12-19">[YYYY-MM-DD]</time>
+            <span aria-hidden="true">·</span>
+            <span>[X min read]</span>
+          </p>
+          <!-- Inline Share Bar (Header) -->
+          <div class="share-bar" aria-label="Share this article">
+            <button class="share-btn share-btn-li" type="button" data-share-linkedin aria-label="Share on LinkedIn">
+              <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 10.5v6"/><path d="M8 7.5v.01"/><path d="M12 16.5v-6"/><path d="M12 12.5a2.5 2.5 0 0 1 4.5 1.5v2.5"/></svg>
+              <span>Share on LinkedIn</span>
+            </button>
+            <button class="share-btn share-btn-copy" type="button" data-copy-link aria-label="Copy article link">
+              <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy link</span>
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <article class="section">
-      <div class="wrap article-layout">
-        <!-- REPLACE: Full-width 16:9 Cover Image -->
-        <figure class="article-cover">
-          <img src="../assets/images/insights/products/corrugated-mailer.webp" alt="[Cover image description placeholder]" width="800" height="800" decoding="async"/>
-          <figcaption>[Image caption placeholder — replace or remove if not needed.]</figcaption>
-        </figure>
+    <article class="section art-section">
+      <div class="wrap art-shell">
+        <!-- Sticky Share Rail (Wide Desktop >= 1180px) -->
+        <aside class="art-share-rail" aria-label="Article sharing controls">
+          <span class="art-rail-label">Share</span>
+          <button class="share-rail-btn" type="button" data-share-linkedin aria-label="Share on LinkedIn" title="Share on LinkedIn">
+            <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 10.5v6"/><path d="M8 7.5v.01"/><path d="M12 16.5v-6"/><path d="M12 12.5a2.5 2.5 0 0 1 4.5 1.5v2.5"/></svg>
+          </button>
+          <button class="share-rail-btn" type="button" data-copy-link aria-label="Copy article link" title="Copy link">
+            <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+        </aside>
 
-        <!-- REPLACE: Reading Column (max-width: 720px) -->
-        <div class="article-body">
-          <p>[Opening paragraph placeholder — replace with real article prose written for international packaging buyers sourcing from China.]</p>
-
-          <h2>[Section Heading Placeholder]</h2>
-          <p>[Paragraph placeholder explaining the key point clearly, with practical context and concrete buyer takeaways.]</p>
-          <ul>
-            <li>[Key bullet point placeholder one.]</li>
-            <li>[Key bullet point placeholder two.]</li>
-            <li>[Key bullet point placeholder three.]</li>
-          </ul>
-
-          <blockquote class="article-callout">
-            <p>[Highlighted pull-quote or key takeaway callout placeholder — replace with a crisp takeaway or real observation.]</p>
-          </blockquote>
-
-          <h2>[Comparison or Checklist Heading Placeholder]</h2>
-          <p>[Short lead sentence introducing the summary table below.]</p>
-          <div class="article-table-wrap">
-            <table class="article-table">
-              <thead>
-                <tr>
-                  <th>[Column 1]</th>
-                  <th>[Column 2]</th>
-                  <th>[Column 3]</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>[Item Placeholder]</td>
-                  <td>[Detail Placeholder]</td>
-                  <td>[Note Placeholder]</td>
-                </tr>
-                <tr>
-                  <td>[Item Placeholder]</td>
-                  <td>[Detail Placeholder]</td>
-                  <td>[Note Placeholder]</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <figure class="article-figure">
-            <img src="../assets/images/insights/factory/converting-hall.webp" alt="[Supporting figure description placeholder]" width="710" height="296" loading="lazy" decoding="async"/>
-            <figcaption>[Figure caption placeholder — replace with real caption.]</figcaption>
+        <div class="art-content">
+          <!-- IMAGE BLOCK 1: Full-bleed 16:9 Cover Image -->
+          <!-- REPLACE: Update src, alt, and figcaption -->
+          <figure class="art-cover">
+            <img src="../assets/images/insights/og-default-1200x630.jpg" alt="[Cover image description placeholder]" width="1200" height="630" decoding="async"/>
+            <figcaption>[Cover image caption placeholder — replace or remove if not needed.]</figcaption>
           </figure>
+
+          <!-- Reading Column (max-width: 720px) -->
+          <div class="article-body">
+            <!-- REPLACE: Lead paragraph -->
+            <p class="art-lead">[Opening lead paragraph placeholder — summarize the practical sourcing context and what international packaging buyers should take away from this article.]</p>
+
+            <h2>[Section Heading Placeholder]</h2>
+            <p>[Body paragraph placeholder explaining the first key point clearly, grounded in real manufacturing, specification, or procurement realities.]</p>
+            <h3>[Subheading Placeholder]</h3>
+            <p>[Supporting detail paragraph placeholder covering technical checks, supplier communication, or quotation comparison.]</p>
+            <ul>
+              <li>[Key bullet point placeholder one.]</li>
+              <li>[Key bullet point placeholder two.]</li>
+              <li>[Key bullet point placeholder three.]</li>
+            </ul>
+
+            <!-- Terracotta-Accented Pull Quote -->
+            <blockquote class="article-callout">
+              <p>[Highlighted pull-quote placeholder — replace with a concise, memorable buyer takeaway.]</p>
+            </blockquote>
+
+            <!-- IMAGE BLOCK 2: Single Wide Editorial Figure -->
+            <!-- REPLACE: Update src, alt, and figcaption -->
+            <figure class="art-figure">
+              <img src="../assets/images/insights/factory/converting-hall.webp" alt="[Wide figure description placeholder]" width="710" height="296" loading="lazy" decoding="async"/>
+              <figcaption>[Wide editorial figure caption placeholder.]</figcaption>
+            </figure>
+
+            <!-- IMAGE BLOCK 3: 2-Column Side-by-Side Comparison Gallery -->
+            <!-- REPLACE: Update both images and captions -->
+            <div class="art-gallery-2">
+              <figure>
+                <img src="../assets/images/insights/factory/corrugated-board-stacks.webp" alt="[Left comparison image placeholder]" width="355" height="340" loading="lazy" decoding="async"/>
+                <figcaption>[Left image caption placeholder.]</figcaption>
+              </figure>
+              <figure>
+                <img src="../assets/images/insights/factory/corrugated-board-line.webp" alt="[Right comparison image placeholder]" width="354" height="340" loading="lazy" decoding="async"/>
+                <figcaption>[Right image caption placeholder.]</figcaption>
+              </figure>
+            </div>
+
+            <!-- IMAGE BLOCK 4: Image + Text Split Callout -->
+            <!-- REPLACE: Update photo, heading, and text -->
+            <div class="art-media-split">
+              <div class="art-media-split-img">
+                <img src="../assets/images/insights/products/corrugated-mailer.webp" alt="[Detail photo placeholder]" width="800" height="800" loading="lazy" decoding="async"/>
+              </div>
+              <div class="art-media-split-text">
+                <p class="eyebrow">[Field Detail]</p>
+                <h3>[Split Callout Heading Placeholder]</h3>
+                <p>[Use this image + text block for packaging teardowns, material specs, or close-up quality inspection observations.]</p>
+              </div>
+            </div>
+
+            <!-- Key Takeaways Summary Box -->
+            <div class="art-takeaways">
+              <p class="eyebrow">Key Takeaways</p>
+              <ul>
+                <li>[Takeaway placeholder one.]</li>
+                <li>[Takeaway placeholder two.]</li>
+                <li>[Takeaway placeholder three.]</li>
+              </ul>
+            </div>
+
+            <!-- Responsive Data Table -->
+            <h2>[Comparison Table Heading Placeholder]</h2>
+            <div class="article-table-wrap">
+              <table class="article-table">
+                <thead>
+                  <tr>
+                    <th>[Column 1]</th>
+                    <th>[Column 2]</th>
+                    <th>[Column 3]</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>[Item Placeholder]</td>
+                    <td>[Detail Placeholder]</td>
+                    <td>[Note Placeholder]</td>
+                  </tr>
+                  <tr>
+                    <td>[Item Placeholder]</td>
+                    <td>[Detail Placeholder]</td>
+                    <td>[Note Placeholder]</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Bottom Share Box -->
+            <div class="art-share-box">
+              <p class="art-share-prompt">Found this useful? Share it with your team or network.</p>
+              <div class="share-bar">
+                <button class="share-btn share-btn-li" type="button" data-share-linkedin>
+                  <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 10.5v6"/><path d="M8 7.5v.01"/><path d="M12 16.5v-6"/><path d="M12 12.5a2.5 2.5 0 0 1 4.5 1.5v2.5"/></svg>
+                  <span>Share on LinkedIn</span>
+                </button>
+                <button class="share-btn share-btn-copy" type="button" data-copy-link>
+                  <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span>Copy link</span>
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </article>
 
-    <!-- Related Insights -->
+    <!-- Related Insights (dynamically populated from assets/js/insights-data.js) -->
     <section class="section sand">
       <div class="wrap">
         <p class="eyebrow">Related Insights</p>
         <h2>Continue reading.</h2>
-        <div class="insight-list related-grid">
-          <a class="insight-card" href="article-template.html">
-            <div class="insight-media"><img src="../assets/images/insights/factory/paper-rolls-corrugator.webp" alt="[Related article placeholder]" width="720" height="166" loading="lazy" decoding="async"/></div>
-            <div class="insight-card-body">
-              <p class="eyebrow">[Category A] · [YYYY-MM-DD]</p>
-              <h2>[Article Title Placeholder]</h2>
-              <p class="insight-excerpt">[Short 1–2 line summary placeholder — replace with real article excerpt.]</p>
-              <span class="insight-read">Read article →</span>
-            </div>
-          </a>
-          <a class="insight-card" href="article-template.html">
-            <div class="insight-media"><img src="../assets/images/insights/sustainable.webp" alt="[Related article placeholder]" width="1000" height="1503" loading="lazy" decoding="async"/></div>
-            <div class="insight-card-body">
-              <p class="eyebrow">[Category B] · [YYYY-MM-DD]</p>
-              <h2>[Article Title Placeholder]</h2>
-              <p class="insight-excerpt">[Short 1–2 line summary placeholder — replace with real article excerpt.]</p>
-              <span class="insight-read">Read article →</span>
-            </div>
-          </a>
-          <a class="insight-card" href="article-template.html">
-            <div class="insight-media"><img src="../assets/images/insights/header-network.webp" alt="[Related article placeholder]" width="2400" height="1600" loading="lazy" decoding="async"/></div>
-            <div class="insight-card-body">
-              <p class="eyebrow">[Category C] · [YYYY-MM-DD]</p>
-              <h2>[Article Title Placeholder]</h2>
-              <p class="insight-excerpt">[Short 1–2 line summary placeholder — replace with real article excerpt.]</p>
-              <span class="insight-read">Read article →</span>
-            </div>
-          </a>
-        </div>
+        <div class="journal-grid related-grid" id="related-insights-grid" data-related-limit="3"></div>
       </div>
     </section>
 
-    <section class="cb-cta-band"><div class="wrap cb-cta-inner"><div class="cb-cta-copy"><p class="eyebrow">Start a conversation</p><h2>Have a sourcing requirement in China?</h2><p>Share your product details, drawings, target quantities or current supplier challenges. We'll discuss how we can help.</p></div><a class="cb-cta-btn" href="../contact.html">Discuss Your Requirements <span class="btn-arrow" aria-hidden="true">↗</span></a></div></section>
+    <section class="cb-cta-band">
+      <div class="wrap cb-cta-inner">
+        <div class="cb-cta-copy">
+          <p class="eyebrow">Start a conversation</p>
+          <h2>Have a sourcing requirement in China?</h2>
+          <p>Share your product details, drawings, target quantities or current supplier challenges. We'll discuss how we can help.</p>
+        </div>
+        <a class="cb-cta-btn" href="../contact.html">Discuss Your Requirements <span class="btn-arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
     <div class="wrap footgrid">
       <div class="footbrand">
-        <a class="brand inverse" href="../index.html" aria-label="ChenBridge home"><img class="brand-logo" src="../assets/logo-white.png" alt="ChenBridge" width="776" height="209"/></a>
+        <a class="brand inverse" href="../index.html" aria-label="ChenBridge home"><img class="brand-logo" src="../assets/logo-white.png" alt="ChenBridge" width="776" height="209" decoding="async"/></a>
         <p>ChenBridge provides independent sourcing and procurement support for international businesses sourcing packaging from China.</p>
         <p>Buyers retain control of supplier selection and purchasing decisions. Service scope and fees are agreed directly with the buyer before work begins.</p>
         <div class="socials">
-          <a aria-label="YouTube" href="https://www.youtube.com/channel/UC3q8Ja56Q-OgYGmHUDDgm4A" target="_blank" rel="noopener"><svg aria-hidden="true" class="social-svg" viewBox="0 0 24 24"><rect height="13" rx="3" width="19" x="2.5" y="5.5"></rect><path d="M10 9.5l5 2.5-5 2.5v-5Z"></path></svg></a>
-          <a aria-label="LinkedIn" href="https://www.linkedin.com/company/chenbridge" target="_blank" rel="noopener"><svg aria-hidden="true" class="social-svg" viewBox="0 0 24 24"><rect height="17" rx="2" width="17" x="3.5" y="3.5"></rect><path d="M8 10.5v6"></path><path d="M8 7.5v.01"></path><path d="M12 16.5v-6"></path><path d="M12 12.5a2.5 2.5 0 0 1 4.5 1.5v2.5"></path></svg></a>
+          <a aria-label="YouTube" href="https://www.youtube.com/channel/UC3q8Ja56Q-OgYGmHUDDgm4A" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="social-svg" viewBox="0 0 24 24"><rect height="13" rx="3" width="19" x="2.5" y="5.5"></rect><path d="M10 9.5l5 2.5-5 2.5v-5Z"></path></svg></a>
+          <a aria-label="LinkedIn" href="https://www.linkedin.com/company/chenbridge" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="social-svg" viewBox="0 0 24 24"><rect height="17" rx="2" width="17" x="3.5" y="3.5"></rect><path d="M8 10.5v6"></path><path d="M8 7.5v.01"></path><path d="M12 16.5v-6"></path><path d="M12 12.5a2.5 2.5 0 0 1 4.5 1.5v2.5"></path></svg></a>
         </div>
       </div>
       <div><h2>Explore</h2><a href="../about.html">About ChenBridge</a><a href="../services.html">Services</a><a href="../how-we-work.html">How We Work</a><a href="../fees.html">Fees &amp; Engagement</a><a href="../contact.html">Contact</a></div>
@@ -174,6 +267,7 @@
       <span><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="https://chenbridge.com/ecopack/">EcoPack</a></span>
     </div>
   </footer>
+  <script defer="" src="../assets/js/insights-data.js"></script>
   <script defer="" src="../assets/js/main.js"></script>
 </body>
 </html>

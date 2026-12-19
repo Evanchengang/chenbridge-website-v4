@@ -1,27 +1,42 @@
 # ChenBridge
 
-> Independent China packaging sourcing and procurement support based in Suzhou, China.
+> Independent China sourcing and procurement support focused on packaging for international businesses.
 
-ChenBridge helps international businesses find, evaluate, and work with packaging manufacturers in China. Buyers retain control over supplier selection, contracts, and purchasing decisions. Service scope and fees are agreed in writing before work begins.
+ChenBridge helps overseas buyers identify and evaluate packaging manufacturers in China, review specifications and samples, and coordinate production and shipment follow-through. Buyers retain control of supplier selection and purchasing decisions. Service scope and fees are agreed directly with the buyer before work begins.
 
-ChenBridge is a brand and service identity, not a registered legal entity, manufacturer, or trading reseller.
-
-## Contact
-- Email: contact@chenbridge.com
 - Location: Suzhou, China
+- Contact: contact@chenbridge.com
 - Website: https://www.chenbridge.com/
-- LinkedIn: https://www.linkedin.com/company/chenbridge
-- YouTube: https://www.youtube.com/channel/UC3q8Ja56Q-OgYGmHUDDgm4A
 
-## Key Pages
-- [Home](https://www.chenbridge.com/): Overview of independent China packaging sourcing and procurement support.
-- [Services](https://www.chenbridge.com/services.html): Supplier sourcing and evaluation, RFQ and quotation comparison, negotiation support, samples and specification coordination, production and quality follow-up, and shipment coordination across foodservice, beverage, corrugated, paper bag, paper and fibre, and retail/e-commerce packaging.
-- [How We Work](https://www.chenbridge.com/how-we-work.html): Six-step buyer-led coordination process from brief to shipment readiness.
-- [Fees & Engagement](https://www.chenbridge.com/fees.html): Hourly, project-based, monthly, annual, and openly disclosed commission-based engagement options.
-- [Insights](https://www.chenbridge.com/insights.html): Editorial insights section (ready for published articles).
-- [About ChenBridge](https://www.chenbridge.com/about.html): Background and approach.
-- [Resources & Guides](https://www.chenbridge.com/resources.html): Practical reference material.
-- [FAQs](https://www.chenbridge.com/faq.html): Common questions about scope, independence, vetting, quality control, MOQs, lead times, and fees.
-- [Contact](https://www.chenbridge.com/contact.html): Project enquiry form.
-- [Privacy](https://www.chenbridge.com/privacy.html): Privacy policy.
-- [Terms](https://www.chenbridge.com/terms.html): Website terms of use.
+## Core Pages
+- [Home](https://www.chenbridge.com/)
+- [Services](https://www.chenbridge.com/services.html)
+- [How We Work](https://www.chenbridge.com/how-we-work.html)
+- [Fees & Engagement](https://www.chenbridge.com/fees.html)
+- [About ChenBridge](https://www.chenbridge.com/about.html)
+- [Insights](https://www.chenbridge.com/insights.html)
+- [Resources & Guides](https://www.chenbridge.com/resources.html)
+- [FAQs](https://www.chenbridge.com/faq.html)
+- [Contact](https://www.chenbridge.com/contact.html)
+
+## Published Insights (20 Articles)
+- [Packaging Teardown #1: Amazon's Paper Mailer — What a PPWR-Ready Claim Looks Like Up Close](https://www.chenbridge.com/insights/amazon-paper-mailer-teardown.html) — Packaging Teardown (2026, 8 min read)
+- [Sourcing Packaging at the Canton Fair: A Buyer's Guide to Supplier Evaluation](https://www.chenbridge.com/insights/canton-fair-packaging-supplier-evaluation.html) — Supplier Evaluation (2026, 13 min read)
+- [Why Data Server Crate Packaging Matters More Than Ever in the Age of Hyperscale Data Centers and AI Infrastructure](https://www.chenbridge.com/insights/data-server-crate-packaging.html) — Industrial Packaging (2026, 7 min read)
+- [EU Anti-Greenwashing Rules Are Live: The Packaging Claim Audit Buyers Should Run Before the Next Print Run](https://www.chenbridge.com/insights/eu-greenwashing-packaging-audit.html) — Supplier Evaluation (2026, 7 min read)
+- [EUDR Takes Effect on 30 December: A Due-Diligence Checklist for Buyers Sourcing Wooden Packaging from China](https://www.chenbridge.com/insights/eudr-wooden-packaging-sourcing.html) — Supplier Evaluation (2026, 4 min read)
+- [How to Evaluate a Packaging Supplier in China](https://www.chenbridge.com/insights/evaluate-packaging-supplier.html) — Supplier Evaluation (2026, 2 min read)
+- [Common Export Packaging Challenges](https://www.chenbridge.com/insights/export-packaging-challenges.html) — Export Packaging (2026, 2 min read)
+- [First Factory Visit in China? A Packaging Buyer's Ground-Logistics Guide](https://www.chenbridge.com/insights/first-factory-visit-china-guide.html) — Supplier Evaluation (2026, 7 min read)
+- [The Hidden Cost of Endless RFQs](https://www.chenbridge.com/insights/hidden-cost-endless-rfqs.html) — Supply Chain (2026, 8 min read)
+- [Packaging Teardown #2: The Moulded-Pulp Fruit Tray — Five Specs That Decide Whether Two Quotes Compare](https://www.chenbridge.com/insights/molded-pulp-fruit-tray-teardown.html) — Packaging Teardown (2026, 5 min read)
+- [No China Office? How to Source Packaging from China Without a Local Office](https://www.chenbridge.com/insights/no-china-office-sourcing.html) — Supply Chain (2026, 5 min read)
+- [What's Actually Pushing Packaging Prices Up at the End of 2026](https://www.chenbridge.com/insights/packaging-cost-drivers-2026.html) — Supply Chain (2026, 7 min read)
+- [What We Test Before Your Packaging Ships: Inside the QC Lab](https://www.chenbridge.com/insights/packaging-qc-lab-tests.html) — Production Quality (2026, 4 min read)
+- [How to Improve China Packaging Supply Chain Visibility](https://www.chenbridge.com/insights/packaging-supply-chain-visibility.html) — Visibility (2026, 2 min read)
+- [Poly Mailers vs Paper Mailers: What E-commerce Buyers Should Know Before Sourcing from China](https://www.chenbridge.com/insights/poly-vs-paper-mailers.html) — E-commerce Packaging (2026, 5 min read)
+- [PPWR Is Now Enforceable: A Compliance Checklist for Buyers Sourcing Packaging from China](https://www.chenbridge.com/insights/ppwr-china-sourcing-checklist.html) — Supplier Evaluation (2026, 7 min read)
+- [PPWR Simplification Is Proposed, Not Passed: What It Changes — and Doesn't — for Buyers Sourcing Packaging from China](https://www.chenbridge.com/insights/ppwr-simplification-proposal.html) — Supplier Evaluation (2026, 6 min read)
+- [The Gap Between Sample and Mass Production in China Packaging](https://www.chenbridge.com/insights/sample-mass-production-gap.html) — Production Quality (2026, 5 min read)
+- [Seven States, One Bill: What US Packaging EPR Means for Buyers Sourcing from China](https://www.chenbridge.com/insights/us-packaging-epr-seven-states.html) — E-commerce Packaging (2026, 5 min read)
+- [Why We Built a Chinese Version of ChenBridge](https://www.chenbridge.com/insights/why-chinese-version-chenbridge.html) — Company News (2026, 2 min read)
