@@ -2757,7 +2757,7 @@ body.hp-page {
 /* Section 08 — Flexible Engagement */
 .hp-eng-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   border-top: 1px solid rgba(37, 40, 32, 0.16);
   border-bottom: 1px solid rgba(37, 40, 32, 0.16);
   margin: 40px 0 32px;
@@ -3496,12 +3496,12 @@ h1, h2, h3, h4, .brand {
 }
 .welcome-card {
   position: relative;
-  width: min(560px, 100%);
+  width: min(420px, 100%);
   max-height: calc(100dvh - 40px);
   overflow-y: auto;
   background: var(--paper);
   border-radius: 6px;
-  padding: 28px 28px 20px;
+  padding: 22px 22px 14px;
   text-align: center;
   box-shadow: 0 24px 60px rgba(22, 43, 32, 0.35);
 }
@@ -3517,20 +3517,15 @@ h1, h2, h3, h4, .brand {
   cursor: pointer;
   padding: 6px;
 }
-.welcome-logo {
-  height: 38px;
-  width: auto;
-  margin: 0 auto 14px;
-}
 .welcome-card h2 {
-  font-size: 1.45rem;
+  font-size: 1.25rem;
   text-align: center;
   margin: 0 0 6px;
 }
 .welcome-card p {
   text-align: center;
-  margin: 0 0 18px;
-  font-size: 0.95rem;
+  margin: 0 0 14px;
+  font-size: 0.9rem;
 }
 .welcome-video {
   position: relative;
@@ -3558,8 +3553,8 @@ h1, h2, h3, h4, .brand {
 .welcome-play span {
   display: grid;
   place-items: center;
-  width: 64px;
-  height: 64px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   background: var(--forest);
   color: var(--paper);
@@ -3571,7 +3566,7 @@ h1, h2, h3, h4, .brand {
   background: var(--terra);
 }
 .welcome-later {
-  margin-top: 16px;
+  margin-top: 10px;
   border: 0;
   background: transparent;
   color: var(--body);
@@ -3584,3 +3579,13 @@ h1, h2, h3, h4, .brand {
   color: var(--ink);
   text-decoration: underline;
 }
+
+/* Migrated Insights / FAQ / Resources */
+.insight-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.insight-card{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(37,40,32,.14);padding:26px;color:inherit;text-decoration:none;transition:border-color .22s ease,transform .22s ease}
+.insight-card:hover{border-color:#A66B45;transform:translateY(-3px)}
+.insight-card .eyebrow{margin:0 0 14px}.insight-card h2{font-size:1.25rem;line-height:1.35;margin:0 0 14px}.insight-card p{margin:0 0 20px;color:rgba(37,40,32,.74);line-height:1.65}.insight-card b{margin-top:auto;color:#A66B45}
+.article{max-width:820px;margin:0 auto}.article-wrap{font-size:1.04rem;line-height:1.78}.article-wrap h1{font-size:clamp(2.1rem,4.5vw,3.4rem)!important;line-height:1.12;margin:18px 0 28px}.article-wrap h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.25;margin:44px 0 16px}.article-wrap h3{margin:32px 0 12px}.article-wrap p,.article-wrap li{color:rgba(37,40,32,.84)}.article-wrap img{max-width:100%;height:auto;display:block}.article-figure{margin:36px 0}.article-figure figcaption{font-size:.88rem;color:rgba(37,40,32,.66);margin-top:10px}.page-label{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A66B45}
+.faq-list{max-width:900px}.faq-item{background:#fff;border:1px solid rgba(37,40,32,.14);padding:28px;margin:0 0 16px}.faq-item h2{font-size:1.3rem;margin:0 0 12px}.faq-item p{margin:0;line-height:1.7;color:rgba(37,40,32,.8)}
+@media(max-width:1024px){.insight-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.insight-list{grid-template-columns:1fr}.faq-item{padding:22px}.article-wrap{font-size:1rem}}
