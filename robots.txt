@@ -1,6 +1,20 @@
-# Preview deployment: keep search engines out until the production domain switch.
-# At switch, replace the two lines below with: User-agent: * / Allow: /
 User-agent: *
-Disallow: /
+Allow: /
+
+# AI search & assistant crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
 
 Sitemap: https://www.chenbridge.com/sitemap.xml
