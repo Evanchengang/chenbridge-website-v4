@@ -1,0 +1,6 @@
+# Preview deployment: keep search engines out until the production domain switch.
+# At switch, replace the two lines below with: User-agent: * / Allow: /
+User-agent: *
+Disallow: /
+
+Sitemap: https://www.chenbridge.com/sitemap.xml

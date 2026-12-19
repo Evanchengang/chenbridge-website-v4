@@ -501,7 +501,6 @@ p:last-child {
   color: var(--ink-on-dark);
   background:
     linear-gradient(108deg, rgba(22, 43, 32, 0.96) 0%, rgba(31, 61, 43, 0.9) 58%, rgba(22, 43, 32, 0.78) 100%),
-    url('../images/hero-home.jpg') center / cover no-repeat,
     var(--forest-deep);
   overflow: hidden;
   border-bottom: 1px solid var(--line-dark);
