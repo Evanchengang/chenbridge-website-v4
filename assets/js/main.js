@@ -63,13 +63,49 @@
     targets.forEach((el) => observer.observe(el));
   };
 
+
+  const initWelcome = () => {
+    const modal = document.getElementById('welcome-modal');
+    if (!modal) return;
+    const KEY = 'chenbridge-welcome-seen';
+    try {
+      if (window.localStorage.getItem(KEY)) return;
+    } catch (e) { /* storage unavailable: still show once per load */ }
+    const video = document.getElementById('welcome-video');
+    const playBtn = document.getElementById('welcome-play');
+    const close = () => {
+      modal.hidden = true;
+      if (video) video.pause();
+      try { window.localStorage.setItem(KEY, '1'); } catch (e) {}
+      document.removeEventListener('keydown', onKey);
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') close();
+    };
+    modal.querySelectorAll('[data-welcome-close]').forEach((el) => {
+      el.addEventListener('click', close);
+    });
+    if (playBtn && video) {
+      playBtn.addEventListener('click', () => {
+        playBtn.style.display = 'none';
+        video.play();
+      });
+    }
+    window.setTimeout(() => {
+      modal.hidden = false;
+      document.addEventListener('keydown', onKey);
+    }, 800);
+  };
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
       initMenu();
       initReveal();
+      initWelcome();
     });
   } else {
     initMenu();
     initReveal();
+    initWelcome();
   }
 })();

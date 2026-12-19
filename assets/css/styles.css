@@ -3469,3 +3469,121 @@ h1, h2, h3, h4, .brand {
     display: none;
   }
 }
+
+/* ChenBridge logo */
+.brand-logo {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+.footer .brand-logo {
+  height: 40px;
+}
+
+/* First-visit introduction prompt (homepage) */
+.welcome-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.welcome-modal[hidden] {
+  display: none;
+}
+.welcome-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(22, 43, 32, 0.62);
+}
+.welcome-card {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  background: var(--paper);
+  border-radius: 6px;
+  padding: 28px 28px 20px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(22, 43, 32, 0.35);
+}
+.welcome-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  border: 0;
+  background: transparent;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--body);
+  cursor: pointer;
+  padding: 6px;
+}
+.welcome-logo {
+  height: 38px;
+  width: auto;
+  margin: 0 auto 14px;
+}
+.welcome-card h2 {
+  font-size: 1.45rem;
+  text-align: center;
+  margin: 0 0 6px;
+}
+.welcome-card p {
+  text-align: center;
+  margin: 0 0 18px;
+  font-size: 0.95rem;
+}
+.welcome-video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.welcome-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.welcome-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.welcome-play span {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--paper);
+  font-size: 1.35rem;
+  padding-left: 4px;
+  box-shadow: 0 10px 28px rgba(22, 43, 32, 0.35);
+}
+.welcome-play:hover span {
+  background: var(--terra);
+}
+.welcome-later {
+  margin-top: 16px;
+  border: 0;
+  background: transparent;
+  color: var(--body);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 6px 12px;
+}
+.welcome-later:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}

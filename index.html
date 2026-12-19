@@ -14,7 +14,7 @@
 
   <header class="header">
     <div class="wrap nav">
-      <a class="brand" href="index.html"><span>CHENBRIDGE</span></a>
+      <a class="brand" href="index.html" aria-label="ChenBridge home"><img class="brand-logo" src="assets/logo.png" alt="ChenBridge"/></a>
       <button class="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
       <nav class="navlinks" aria-label="Main navigation">
         <a href="about.html">About</a>
@@ -71,7 +71,6 @@
             <source src="assets/video/how-chenbridge-works.mp4" type="video/mp4"/>
             Your browser does not support HTML video.
           </video>
-          <span class="hp-video-note">Explainer video · replace with final video file</span>
         </div>
       </div>
     </section>
@@ -411,7 +410,7 @@
   <footer class="footer">
     <div class="wrap footgrid">
       <div class="footbrand">
-        <a class="brand inverse" href="index.html"><span>CHENBRIDGE</span></a>
+        <a class="brand inverse" href="index.html" aria-label="ChenBridge home"><img class="brand-logo" src="assets/logo-white.png" alt="ChenBridge"/></a>
         <p>An independent China sourcing and procurement support brand, operated by experienced supply chain professionals.</p>
         <div class="socials">
           <a aria-label="YouTube" href="#youtube"><svg class="social-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3"/><path d="M10 9.5l5 2.5-5 2.5v-5Z"/></svg></a>
@@ -446,6 +445,24 @@
       <span><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://chenbridge.com/ecopack/">EcoPack</a></span>
     </div>
   </footer>
+
+  <!-- First-visit introduction prompt -->
+  <div class="welcome-modal" id="welcome-modal" hidden>
+    <div class="welcome-backdrop" data-welcome-close></div>
+    <div class="welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+      <button class="welcome-close" type="button" aria-label="Close" data-welcome-close>&times;</button>
+      <img class="welcome-logo" src="assets/logo.png" alt="ChenBridge"/>
+      <h2 id="welcome-title">New to ChenBridge?</h2>
+      <p>Would you like a quick introduction to how we work?</p>
+      <div class="welcome-video">
+        <video id="welcome-video" controls playsinline preload="none" poster="assets/video/how-chenbridge-works-poster.jpg">
+          <source src="assets/video/how-chenbridge-works.mp4" type="video/mp4"/>
+        </video>
+        <button class="welcome-play" id="welcome-play" type="button" aria-label="Play the How We Work video"><span aria-hidden="true">&#9654;</span></button>
+      </div>
+      <button class="welcome-later" type="button" data-welcome-close>Maybe later</button>
+    </div>
+  </div>
 
   <script src="assets/js/main.js" defer=""></script>
 </body>
