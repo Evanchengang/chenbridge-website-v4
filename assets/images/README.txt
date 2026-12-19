@@ -1,0 +1,1 @@
+Place the approved hero-home.jpg image here. Do not use synthetic imagery as documentary evidence of real operations.
